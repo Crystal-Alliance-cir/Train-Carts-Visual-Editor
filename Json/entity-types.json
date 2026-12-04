@@ -1,0 +1,26 @@
+[
+ {
+  "id": "MINECART",
+  "label": "通常のトロッコ"
+ },
+ {
+  "id": "FURNACE_MINECART",
+  "label": "動力付きトロッコ"
+ },
+ {
+  "id": "CHEST_MINECART",
+  "label": "チェスト付きトロッコ"
+ },
+ {
+  "id": "HOPPER_MINECART",
+  "label": "ホッパー付きトロッコ"
+ },
+ {
+  "id": "TNT_MINECART",
+  "label": "TNT付きトロッコ"
+ },
+ {
+  "id": "SPAWNER_MINECART",
+  "label": "スポナー付きトロッコ"
+ }
+]

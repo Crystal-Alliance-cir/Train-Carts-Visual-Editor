@@ -1,0 +1,98 @@
+[
+ {
+  "name": "白色の羊毛",
+  "id": 2093,
+  "color": "#e9ecec",
+  "en": "white_wool"
+ },
+ {
+  "name": "橙色の羊毛",
+  "id": 2094,
+  "color": "#f07613",
+  "en": "orange_wool"
+ },
+ {
+  "name": "赤紫色の羊毛",
+  "id": 2095,
+  "color": "#bd44b3",
+  "en": "magenta_wool"
+ },
+ {
+  "name": "空色の羊毛",
+  "id": 2096,
+  "color": "#3aaedb",
+  "en": "light_blue_wool"
+ },
+ {
+  "name": "黄色の羊毛",
+  "id": 2097,
+  "color": "#f8c928",
+  "en": "yellow_wool"
+ },
+ {
+  "name": "黄緑色の羊毛",
+  "id": 2098,
+  "color": "#70b919",
+  "en": "lime_wool"
+ },
+ {
+  "name": "桃色の羊毛",
+  "id": 2099,
+  "color": "#ed8dac",
+  "en": "pink_wool"
+ },
+ {
+  "name": "灰色の羊毛",
+  "id": 2100,
+  "color": "#41464b",
+  "en": "gray_wool"
+ },
+ {
+  "name": "薄灰色の羊毛",
+  "id": 2101,
+  "color": "#9d9d97",
+  "en": "light_gray_wool"
+ },
+ {
+  "name": "青緑色の羊毛",
+  "id": 2102,
+  "color": "#168b83",
+  "en": "cyan_wool"
+ },
+ {
+  "name": "紫色の羊毛",
+  "id": 2103,
+  "color": "#7938b5",
+  "en": "purple_wool"
+ },
+ {
+  "name": "青色の羊毛",
+  "id": 2104,
+  "color": "#35399d",
+  "en": "blue_wool"
+ },
+ {
+  "name": "茶色の羊毛",
+  "id": 2105,
+  "color": "#724728",
+  "en": "brown_wool"
+ },
+ {
+  "name": "緑色の羊毛",
+  "id": 2106,
+  "color": "#536c1c",
+  "en": "green_wool"
+ },
+ {
+  "name": "赤色の羊毛",
+  "id": 2107,
+  "color": "#bd2924",
+  "en": "red_wool"
+ },
+ {
+  "name": "黒色の羊毛",
+  "id": 2108,
+  "color": "#191919",
+  "en": "black_wool"
+ }
+]
