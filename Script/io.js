@@ -42,3 +42,11 @@ function openExportDialog(){
 }
 function newTrain(){const t={name:'新しい列車',displayName:'新しい列車',savedName:'',destination:'',tags:[],carts:[{entityType:'MINECART',soundEnabled:true,displayName:'',data:{}}],wait:{distance:10,delay:2,acceleration:10,deceleration:10,predict:true},banking:{strength:0,smoothness:0},collision:{players:'DEFAULT',misc:'PUSH',train:'CANCEL',block:'DEFAULT'}};wrapKey=null;startEditing(t,'新規列車を作成')}
 function openImportDialog(){const content=`${templates.importDialog}`;openDialog('YML / PHP読み込み',content,'YMLを読み込む',()=>{const value=$('yamlPasteArea')?.value??'';if(!value.trim()){toast('YMLデータを貼り付けてください');return false}return loadYaml(value,'貼り付けたYML');});setIcons();$('phpImportBtn').addEventListener('click',()=>$('fileInput').click())}
+
+// 編集中の変更がある場合は確認してから新規作成
+function confirmNewTrain(){
+ const n=totalChanges();
+ if(!train||!n){newTrain();toast('新しい列車を作成しました');return}
+ openDialog('新規作成',`<p class="hint" style="font-size:13px">いま編集中の列車には、まだエキスポートしていない可能性のある変更が ${n}件あります。新規作成すると、この内容は破棄されます。</p>`,'破棄して新規作成',()=>{newTrain();toast('新しい列車を作成しました')});
+ $('dialogConfirm').classList.remove('primary');$('dialogConfirm').classList.add('danger');
+}
