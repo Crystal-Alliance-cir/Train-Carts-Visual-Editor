@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="Asset/image/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="CSS/style.css">
+<title>TrainCarts 編成エディター</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+</head>
+<body>
+<div class="app is-empty" id="appRoot">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" id="brandIcon"></div><div><h1>TrainCarts 編成エディター</h1><small>ファイル読み込み / ビジュアル編集 · ファイルをドロップしても読み込めます</small></div></div>
+    <div class="top-actions">
+      <button class="btn" id="openFileBtn"><span class="ico" data-icon="folder"></span> インポート</button>
+      <button class="btn" id="exportBtn"><span class="ico" data-icon="export"></span> エキスポート</button>
+      <button class="btn" id="undoBtn" disabled>元に戻す</button>
+      <button class="btn" id="newTrainBtn"><span class="ico" data-icon="plus"></span> 新規作成</button>
+      <input class="file-input" type="file" id="fileInput" accept=".php,.yml,.yaml,text/plain">
+    </div>
+  </header>
+  <section class="empty-screen" id="emptyScreen">
+    <div class="empty-screen-card">
+      <div class="empty-screen-icon" id="emptyImportIcon"></div>
+      <h2>列車データが読み込まれていません</h2>
+      <p>TrainCartsのYMLデータを貼り付けるか、PHPファイルを読み込んで編成エディターを開始します。</p>
+      <button class="btn primary" id="centerImportBtn"><span class="ico" data-icon="folder"></span> インポート</button>
+    </div>
+  </section>
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head"><div><h2>ビジュアルエディター</h2><p>車両を選択して設定を編集</p></div><button class="btn primary small" id="addCartBtn"><span class="ico" data-icon="plus"></span> 車両を追加</button></div>
+      <div class="panel-body">
+        <div class="toolbar"><div><div class="train-title" id="trainTitle">列車データを読み込み中</div><div class="subline" id="trainSubline">編成を選択して編集できます</div></div><button class="btn small ghost" id="trainSettingsBtn"><span class="ico" data-icon="settings"></span> 列車設定</button></div>
+        <div class="train-track" id="trainTrack" aria-label="列車編成"></div>
+        <div class="hint">車両カードをタップして選択。左右の移動ボタンで編成順を変更できます。PCではカードをドラッグして並べ替えることもできます。</div>
+        <div class="statusbar"><span class="dot"></span><span id="loadStatus">未読み込み</span><span>•</span><span id="cartCount">0両編成</span><span>•</span><span id="changeCount" class="change-count">変更なし</span></div>
+      </div>
+    </section>
+    <section class="panel" id="editorPanel">
+      <div class="panel-head"><div><h2 id="editorTitle">車両プロパティ</h2><p id="editorSubtitle">選択中の車両の設定</p></div><div class="head-actions"><button class="btn small" id="dupCartBtn">複製</button><button class="btn small danger" id="deleteCartBtn"><span class="ico" data-icon="trash"></span> 車両削除</button></div></div>
+      <nav class="section-tabs" id="sectionTabs"></nav>
+      <div class="view-bar">
+        <input type="search" id="propSearch" class="prop-search" placeholder="項目を検索（名前・キー・説明）  Ctrl+F" aria-label="項目を検索">
+        <div class="view-chips">
+          <label class="chip"><input type="checkbox" id="optOnlySet">設定済みのみ</label>
+          <label class="chip"><input type="checkbox" id="optOnlyChanged">変更のみ</label>
+          <label class="chip"><input type="checkbox" id="optShowKeys">キー名</label>
+          <label class="chip"><input type="checkbox" id="optShowDesc">説明</label>
+        </div>
+      </div>
+      <div class="panel-body" id="properties"></div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <div class="footer-note">この画面はブラウザー内で動作する編集プロトタイプです。フォームの項目は Json/schema.json で設定します。設定にない項目も「自動検出」タブで、値の書き方に合わせた入力欄で編集できます。PHPファイルは実行せず、内容をYAMLとして解析します。エキスポートでは編集内容をYAML形式で表示し、PHP形式（.php拡張子のYAMLデータ）として出力できます。</div>
+</div>
+<div class="drop-overlay">ファイルをドロップして読み込み</div>
+<div class="dialog-backdrop" id="dialogBackdrop" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="dialog"><div class="dialog-head"><h3 id="dialogTitle">選択</h3><button class="btn small icon-only ghost" id="dialogClose" aria-label="閉じる">✕</button></div><div class="dialog-content" id="dialogContent"></div><div class="dialog-foot"><button class="btn" id="dialogCancel">キャンセル</button><button class="btn primary" id="dialogConfirm">選択する</button></div></div>
+</div>
+<script src="Script/state.js"></script>
+<script src="Script/icons.js"></script>
+<script src="Script/yaml.js"></script>
+<script src="Script/track.js"></script>
+<script src="Script/fields.js"></script>
+<script src="Script/dialogs.js"></script>
+<script src="Script/io.js"></script>
+<script src="Script/main.js"></script>
+</body>
+</html>

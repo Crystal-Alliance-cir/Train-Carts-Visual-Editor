@@ -1,0 +1,106 @@
+{
+ "_説明": "フォームの設定。tabs ごとに fields を並べる。type: text / textarea / bool / number / range / choice / tags / block / auto（値の書き方から自動判定）。key はドット区切りのパス。group で見出し、desc で説明、when で表示条件、default で未設定時の既定値を表示。",
+ "train": {
+  "tabs": [
+   {"id": "basic", "label": "基本", "fields": [
+    {"key": "name", "label": "列車名", "type": "text", "desc": "列車を識別する内部名"},
+    {"key": "displayName", "label": "表示名", "type": "text", "desc": "看板やメッセージに表示される名前"},
+    {"key": "savedName", "label": "保存名", "type": "text", "desc": "/savedtrain で使う名前。PHP出力のファイル名にも使います"},
+    {"key": "destination", "label": "行き先", "type": "text"},
+    {"key": "enterMessage", "label": "乗車メッセージ", "type": "textarea", "full": true, "desc": "乗車したプレイヤーに表示するメッセージ"},
+    {"key": "tags", "label": "タグ", "type": "tags", "desc": "看板の条件分岐などで使うタグ"},
+    {"key": "driveSound", "label": "運転音", "type": "text"}
+   ]},
+   {"id": "movement", "label": "走行", "fields": [
+    {"key": "speedLimit", "label": "最高速度", "type": "range", "min": 0, "max": 10, "step": 0.01, "desc": "ブロック/tick 単位"},
+    {"key": "slowDown", "label": "減速制御", "type": "bool", "desc": "摩擦や坂道で減速するかどうか"},
+    {"key": "gravity", "label": "重力", "type": "range", "min": -10, "max": 10, "step": 0.1},
+    {"group": "待機（前方の列車との間隔）"},
+    {"key": "wait.distance", "label": "待機距離", "type": "range", "min": 0, "max": 100, "step": 0.5},
+    {"key": "wait.delay", "label": "待機時間", "type": "range", "min": 0, "max": 60, "step": 0.1, "desc": "秒"},
+    {"key": "wait.acceleration", "label": "待機時の加速", "type": "range", "min": 0, "max": 20, "step": 0.1},
+    {"key": "wait.deceleration", "label": "待機時の減速", "type": "range", "min": 0, "max": 20, "step": 0.1},
+    {"key": "wait.predict", "label": "予測制御", "type": "bool"},
+    {"group": "傾き（カーブでの車体傾斜）"},
+    {"key": "banking.strength", "label": "傾斜強度", "type": "range", "min": 0, "max": 10, "step": 0.1},
+    {"key": "banking.smoothness", "label": "傾斜の滑らかさ", "type": "range", "min": 0, "max": 20, "step": 0.1},
+    {"group": "チャンク読み込み"},
+    {"key": "keepChunksLoaded.radius", "label": "チャンク読み込み半径", "type": "range", "min": 0, "max": 16, "step": 1},
+    {"key": "keepChunksLoaded.mode", "label": "チャンク読み込み方式", "type": "choice", "options": "keepChunksLoadedMode"}
+   ]},
+   {"id": "collision", "label": "衝突", "fields": [
+    {"key": "collision.players", "label": "プレイヤー", "type": "choice", "options": "collision"},
+    {"key": "collision.misc", "label": "その他のエンティティ", "type": "choice", "options": "collision"},
+    {"key": "collision.train", "label": "列車", "type": "choice", "options": "collision"},
+    {"key": "collision.block", "label": "ブロック", "type": "choice", "options": "collision"},
+    {"key": "collision.mobs", "label": "モブ", "type": "choice", "options": "collision"}
+   ]},
+   {"id": "player", "label": "プレイヤー", "fields": [
+    {"key": "allowPlayerEnter", "label": "プレイヤーの乗車許可", "type": "bool"},
+    {"key": "allowPlayerExit", "label": "プレイヤーの降車許可", "type": "bool"},
+    {"key": "isPublic", "label": "公開列車", "type": "bool", "desc": "所有者以外も操作できるかどうか"},
+    {"key": "invincible", "label": "無敵", "type": "bool"},
+    {"key": "pickUp", "label": "プレイヤーなどを拾う", "type": "bool"},
+    {"key": "owners", "label": "所有者", "type": "tags"},
+    {"key": "ownerPermissions", "label": "所有者権限", "type": "tags"}
+   ]},
+   {"id": "other", "label": "その他", "fields": [
+    {"key": "spawnItemDrops", "label": "アイテムドロップ", "type": "bool"},
+    {"key": "blockBreakTypes", "label": "破壊対象ブロック", "type": "tags"},
+    {"group": "降車位置"},
+    {"key": "exitOffset.x", "label": "降車位置 X", "type": "range", "min": -10, "max": 10, "step": 0.1},
+    {"key": "exitOffset.y", "label": "降車位置 Y", "type": "range", "min": -10, "max": 10, "step": 0.1},
+    {"key": "exitOffset.z", "label": "降車位置 Z", "type": "range", "min": -10, "max": 10, "step": 0.1},
+    {"key": "exitYaw", "label": "降車方向 Yaw", "type": "range", "min": -180, "max": 180, "step": 1},
+    {"key": "exitPitch", "label": "降車方向 Pitch", "type": "range", "min": -90, "max": 90, "step": 1}
+   ]}
+  ]
+ },
+ "cart": {
+  "tabs": [
+   {"id": "basic", "label": "基本", "fields": [
+    {"key": "entityType", "label": "トロッコの種類", "type": "choice", "options": "entityTypes"},
+    {"key": "displayName", "label": "車両表示名", "type": "text"},
+    {"key": "tags", "label": "タグ", "type": "tags"}
+   ]},
+   {"id": "movement", "label": "走行", "fields": [
+    {"key": "speedLimit", "label": "最高速度", "type": "range", "min": 0, "max": 10, "step": 0.01},
+    {"key": "waitDistance", "label": "待機距離", "type": "range", "min": 0, "max": 100, "step": 0.5},
+    {"key": "slowDown", "label": "減速制御", "type": "bool"},
+    {"key": "allowManualMovement", "label": "手動移動許可", "type": "bool", "desc": "乗車中のプレイヤーがキー操作で動かせるかどうか"},
+    {"key": "keepChunksLoaded", "label": "チャンク読み込み維持", "type": "bool"},
+    {"group": "傾き"},
+    {"key": "banking.strength", "label": "傾斜強度", "type": "range", "min": 0, "max": 10, "step": 0.1},
+    {"key": "banking.smoothness", "label": "傾斜の滑らかさ", "type": "range", "min": 0, "max": 20, "step": 0.1}
+   ]},
+   {"id": "collision", "label": "衝突", "fields": [
+    {"key": "trainCollision", "label": "列車同士の衝突", "type": "bool"},
+    {"key": "collisionDamage", "label": "衝突ダメージ", "type": "range", "min": 0, "max": 20, "step": 0.1},
+    {"group": "衝突方式"},
+    {"key": "collision.players", "label": "プレイヤー", "type": "choice", "options": "collision"},
+    {"key": "collision.misc", "label": "その他のエンティティ", "type": "choice", "options": "collision"},
+    {"key": "collision.train", "label": "列車", "type": "choice", "options": "collision"},
+    {"key": "collision.block", "label": "ブロック", "type": "choice", "options": "collision"}
+   ]},
+   {"id": "player", "label": "プレイヤー", "fields": [
+    {"key": "allowPlayerTake", "label": "車両の持ち去り許可", "type": "bool"},
+    {"key": "requirePoweredMinecart", "label": "動力付きトロッコを要求", "type": "bool"},
+    {"key": "suffocation", "label": "窒息ダメージ", "type": "bool"},
+    {"key": "isPublic", "label": "公開設定", "type": "bool"},
+    {"key": "tickets", "label": "チケット", "type": "tags"},
+    {"key": "killMessage", "label": "死亡メッセージ", "type": "textarea", "full": true}
+   ]},
+   {"id": "appearance", "label": "外観・表示", "fields": [
+    {"key": "soundEnabled", "label": "環境音", "type": "bool"},
+    {"key": "flipped", "label": "車両を反転", "type": "bool"},
+    {"key": "blockOffset", "label": "表示ブロック位置", "type": "choice", "options": "blockOffset"},
+    {"key": "data.displayedBlock.type", "label": "表示ブロック", "type": "block", "full": true, "when": {"key": "entityType", "in": ["MINECART"], "unsetAs": "MINECART"}},
+    {"key": "data.fuel", "label": "燃料", "type": "range", "min": 0, "max": 100000, "step": 1, "when": {"key": "entityType", "in": ["FURNACE_MINECART"]}},
+    {"key": "blockTypes", "label": "ブロック種類制限", "type": "text"}
+   ]},
+   {"id": "other", "label": "その他", "fields": [
+    {"key": "spawnItemDrops", "label": "アイテムドロップ", "type": "bool"}
+   ]}
+  ]
+ }
+}
