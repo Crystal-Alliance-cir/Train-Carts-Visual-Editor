@@ -3,7 +3,7 @@ function showMessage(title,body,detail){openDialog(title,`<p class="hint" style=
 function openDialog(title,content,confirmText='選択する',onConfirm=null){
  dialogState={onConfirm,selected:null};
  $('dialogTitle').textContent=title;$('dialogContent').innerHTML=content;$('dialogConfirm').textContent=confirmText;
- $('dialogConfirm').classList.add('primary');$('dialogConfirm').classList.remove('ghost');
+ $('dialogConfirm').classList.add('primary');$('dialogConfirm').classList.remove('ghost','danger');
  $('dialogBackdrop').classList.add('open');
  $('dialogContent').querySelectorAll('[data-dialog-value]').forEach(el=>el.addEventListener('click',()=>{
   dialogState.selected=el.dataset.dialogValue;

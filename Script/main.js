@@ -36,7 +36,7 @@ async function boot(){
  $('centerImportBtn').addEventListener('click',openImportDialog);
  $('exportBtn').addEventListener('click',openExportDialog);
  $('fileInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;const text=await f.text();closeDialog();loadYaml(text,f.name);e.target.value=''});
- $('newTrainBtn').addEventListener('click',newTrain);
+ $('newTrainBtn').addEventListener('click',confirmNewTrain);$('centerNewBtn').addEventListener('click',newTrain);
  $('addCartBtn').addEventListener('click',()=>{snap();train.carts.push(newCart());selectedCart=train.carts.length-1;editorMode='cart';renderAll()});
  $('dupCartBtn').addEventListener('click',()=>{if(editorMode!=='cart'||!train.carts[selectedCart])return;snap();const c=JSON.parse(JSON.stringify(train.carts[selectedCart]));c[UID]=++uidSeq;train.carts.splice(selectedCart+1,0,c);selectedCart++;renderAll();toast('車両を複製しました')});
  $('deleteCartBtn').addEventListener('click',()=>{if(editorMode!=='cart'||!train.carts.length)return;snap();toast(`${selectedCart+1}両目を削除しました（元に戻す可）`);train.carts.splice(selectedCart,1);selectedCart=Math.max(0,selectedCart-1);renderAll()});
